@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Jesse Chelin — Contact</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --font-display: "DM Serif Display", Georgia, serif;
+                --font-sans:
+                    "Inter", -apple-system, BlinkMacSystemFont, system-ui,
+                    sans-serif;
+                --font-mono: "JetBrains Mono", "Fira Code", monospace;
+                --bg-deep: #08080a;
+                --bg-primary: #0e0e11;
+                --bg-surface: #151518;
+                --bg-elevated: #1c1c20;
+                --text-primary: #eceae5;
+                --text-secondary: #8a8890;
+                --text-tertiary: #555558;
+                --accent: #c43f6e;
+                --accent-hover: #d4567f;
+                --accent-rgb: 196, 63, 110;
+                --accent-muted: rgba(196, 63, 110, 0.12);
+                --accent-subtle: rgba(196, 63, 110, 0.06);
+                --stroke: #2a2a2d;
+                --glow: rgba(196, 63, 110, 0.12);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html,
+            body {
+                min-height: 100vh;
+                font-family: var(--font-sans);
+                background: var(--bg-deep);
+                color: var(--text-primary);
+            }
+
+            /* Film grain */
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                opacity: 0.025;
+                z-index: 9999;
+                background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGQ9Ik0wIDBoMzAwdjMwMEgweiIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuNSIvPjwvc3ZnPg==");
+            }
+
+            /* Ambient glow */
+            .ambient {
+                position: fixed;
+                width: 600px;
+                height: 600px;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 0;
+            }
+            .ambient--1 {
+                top: -200px;
+                right: -200px;
+                background: radial-gradient(
+                    circle,
+                    var(--glow) 0%,
+                    transparent 70%
+                );
+            }
+            .ambient--2 {
+                bottom: -200px;
+                left: -200px;
+                background: radial-gradient(
+                    circle,
+                    rgba(196, 63, 110, 0.07) 0%,
+                    transparent 70%
+                );
+            }
+
+            /* Page layout */
+            .page {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 48px 24px;
+                position: relative;
+                z-index: 1;
+            }
+
+            /* Card */
+            .card {
+                width: 100%;
+                max-width: 420px;
+                background: var(--bg-surface);
+                border: 1px solid var(--stroke);
+                border-radius: 24px;
+                padding: 48px 40px;
+                box-shadow:
+                    0 8px 48px rgba(0, 0, 0, 0.5),
+                    0 0 80px var(--glow);
+                position: relative;
+                overflow: hidden;
+            }
+
+            /* Subtle top accent line */
+            .card::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 40px;
+                right: 40px;
+                height: 1px;
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--accent),
+                    transparent
+                );
+                opacity: 0.6;
+            }
+
+            /* Header */
+            .card-kicker {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 0.18em;
+                color: var(--accent);
+                margin-bottom: 20px;
+            }
+
+            .card-name {
+                font-family: var(--font-display);
+                font-size: 46px;
+                line-height: 1.05;
+                font-weight: 400;
+                margin-bottom: 8px;
+            }
+
+            .card-name em {
+                font-style: italic;
+                color: var(--accent);
+            }
+
+            .card-title {
+                font-size: 14px;
+                color: var(--text-secondary);
+                line-height: 1.5;
+                margin-bottom: 36px;
+                font-weight: 400;
+            }
+
+            /* Divider */
+            .divider {
+                height: 1px;
+                background: var(--stroke);
+                margin-bottom: 32px;
+            }
+
+            /* Contact items */
+            .contact-list {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 36px;
+            }
+
+            .contact-item {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                padding: 14px 16px;
+                border-radius: 12px;
+                border: 1px solid var(--stroke);
+                background: var(--bg-elevated);
+                text-decoration: none;
+                color: var(--text-primary);
+                transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .contact-item:hover {
+                border-color: var(--accent);
+                background: var(--accent-muted);
+                transform: translateX(4px);
+            }
+
+            .contact-item__icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                background: var(--accent-subtle);
+                border: 1px solid rgba(196, 63, 110, 0.2);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .contact-item__icon svg {
+                width: 16px;
+                height: 16px;
+                color: var(--accent);
+            }
+
+            .contact-item__body {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .contact-item__label {
+                font-family: var(--font-mono);
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                color: var(--text-tertiary);
+                margin-bottom: 2px;
+            }
+
+            .contact-item__value {
+                font-size: 14px;
+                font-weight: 500;
+                color: var(--text-primary);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .contact-item__arrow {
+                color: var(--text-tertiary);
+                flex-shrink: 0;
+                transition: transform 0.2s ease;
+            }
+
+            .contact-item:hover .contact-item__arrow {
+                color: var(--accent);
+                transform: translateX(2px);
+            }
+
+            /* Footer */
+            .card-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 24px;
+                border-top: 1px solid var(--stroke);
+            }
+
+            .card-footer-text {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--text-tertiary);
+            }
+
+            .card-footer-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--accent);
+                box-shadow: 0 0 8px var(--accent);
+                animation: pulse 2s ease-in-out infinite;
+            }
+
+            @keyframes pulse {
+                0%,
+                100% {
+                    opacity: 1;
+                    box-shadow: 0 0 8px var(--accent);
+                }
+                50% {
+                    opacity: 0.5;
+                    box-shadow: 0 0 4px var(--accent);
+                }
+            }
+
+            /* Entrance animation */
+            .card {
+                animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+            }
+
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(24px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .contact-item:nth-child(1) {
+                animation: fadeUp 0.6s 0.1s cubic-bezier(0.4, 0, 0.2, 1) both;
+            }
+            .contact-item:nth-child(2) {
+                animation: fadeUp 0.6s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+            }
+            .contact-item:nth-child(3) {
+                animation: fadeUp 0.6s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+            }
+
+            @media (max-width: 480px) {
+                .card {
+                    padding: 36px 28px;
+                    border-radius: 20px;
+                }
+                .card-name {
+                    font-size: 38px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="ambient ambient--1"></div>
+        <div class="ambient ambient--2"></div>
+
+        <div class="page">
+            <div class="card">
+                <div class="card-kicker">Get in touch</div>
+
+                <h1 class="card-name">Bernard <em>Tansey</em></h1>
+                <p class="card-title">Product</p>
+
+                <div class="divider"></div>
+
+                <div class="contact-list">
+                    <!-- Mobile -->
+                    <a href="tel:+61407776938" class="contact-item">
+                        <div class="contact-item__icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
+                                />
+                            </svg>
+                        </div>
+                        <div class="contact-item__body">
+                            <div class="contact-item__label">Mobile</div>
+                            <div class="contact-item__value">
+                                +61 407 776 938
+                            </div>
+                        </div>
+                        <svg
+                            class="contact-item__arrow"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+
+                    <!-- Telegram -->
+                    <a
+                        href="https://t.me/bernardofmelbourne"
+                        target="_blank"
+                        rel="noopener"
+                        class="contact-item"
+                    >
+                        <div class="contact-item__icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="22" y1="2" x2="11" y2="13" />
+                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                            </svg>
+                        </div>
+                        <div class="contact-item__body">
+                            <div class="contact-item__label">Telegram</div>
+                            <div class="contact-item__value">
+                                @bernardofmelbourne
+                            </div>
+                        </div>
+                        <svg
+                            class="contact-item__arrow"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a
+                        href="https://www.linkedin.com/in/jesse-chelin/"
+                        target="_blank"
+                        rel="noopener"
+                        class="contact-item"
+                    >
+                        <div class="contact-item__icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path
+                                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"
+                                />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </div>
+                        <div class="contact-item__body">
+                            <div class="contact-item__label">LinkedIn</div>
+                            <div class="contact-item__value">
+                                linkedin.com/in/jesse-chelin
+                            </div>
+                        </div>
+                        <svg
+                            class="contact-item__arrow"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="card-footer">
+                    <span class="card-footer-text">jesse-chelin.github.io</span>
+                    <div class="card-footer-dot"></div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
